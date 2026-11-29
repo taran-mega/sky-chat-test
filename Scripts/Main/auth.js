@@ -18,6 +18,8 @@ function googleInit(){
         // Get Credentials
         const id_token = resp.credential;
         
+        alert("Ready to make request");
+        
         // Make Request for Sign in
         const response = await fetch(
             `${API_URL}/auth/google`,
