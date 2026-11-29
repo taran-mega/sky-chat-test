@@ -31,7 +31,7 @@ body {
 }
 
 body {
-    background: #0a1220;
+    background: var(--body-background-i);
     color: white;
     font-family: Arial, sans-serif;
     user-select: none;
@@ -66,7 +66,7 @@ body {
 
     padding: 8px 12px;
 
-    background: #060d18;
+    background: var(--body-background-ii);
     border-bottom: 1px solid #222;
 }
 
@@ -98,7 +98,7 @@ body {
     background: #2525a0;
     font-weight: bold;
 }
-/*  */
+
 #chat #chat-header #user-info #username {
     font-size: 16px;
     font-weight: bold;
@@ -179,7 +179,7 @@ body {
     padding: 15px 10px 5px 10px;
     margin: 10px;
 
-    background: #060d18;
+    background: var(--body-background-ii);
     
     border: 2px solid #191e32;
     border-radius: 15px;
@@ -201,7 +201,7 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
 
-    background: none;
+    background: transparent;
     color: white;
 
     font-size: 15px;
@@ -219,7 +219,7 @@ body {
     border: none;
     border-radius: 50%;
 
-    background: #2525a0;
+    background: var(--blue-accent);
     color: white;
 
     font-size: 19px;
@@ -245,10 +245,10 @@ body {
 }
 
 #chat #input-area #send-btn #text svg{
-    width: 100%;
-    height: 100%;
+    width: 90%;
+    height: 90%;
     fill: currentColor;
-    stroke: #2525a0;
+    stroke: var(--blue-accent);
     stroke-width: 0.5;
     stroke-linejoin: round;
 }

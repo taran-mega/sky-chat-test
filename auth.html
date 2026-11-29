@@ -1,4 +1,3 @@
-<!-- Version Decleration -->
 <!DOCTYPE html>
 <html lang = "en">
 
@@ -13,10 +12,12 @@
         <title>Login</title>
 
         <!-- CSS -->
+        <link rel = "stylesheet" href = "StyleSheets/Functions/config.css">
         <link rel = "stylesheet" href = "StyleSheets/Main/auth.css">
         
         <!-- Scripts -->
         <script src = "Scripts/config.js" defer></script>
+        <script src = "https://accounts.google.com/gsi/client" defer></script>
         <script src = "Scripts/Main/auth.js" defer></script>
     </head>
 
@@ -35,57 +36,14 @@
                     <!-- Heading -->
                     <h1>Welcome</h1>
                     <p>Create your new account</p>
+                    <p>or log-in into existing account</p>
                 </div>
                 
                 <!-- Form -->
-                <div id = "loginForm">
+                <div id = "login-form">
                     
-                    <!-- Username -->
-                    <div class = "input-group">
-                        
-                        <label for = "username">Username</label>
-                        <input
-                            type = "text"
-                            id = "username"
-                            name = "username"
-                            placeholder = "Enter your username"
-                            autocomplete = "username"
-                            required>
-                        
-                        <!-- Error area -->
-                        <div class = "error" id = "username-error"></div>
-                    </div>
-                    
-                    <!-- Password -->
-                    <div class = "input-group">
-                        
-                        <label for = "password">Password</label>
-                        <input
-                            type = "password"
-                            id = "password"
-                            name = "password"
-                            placeholder = "Enter your password"
-                            autocomplete = "current-password"
-                            required>
-                        
-                        <!-- Error Area -->
-                        <div class = "error" id = "password-error"></div>
-                    </div>
-                    
-                    <!-- Submit Button -->
-                    <button onClick = "sendRequest()" id = "sendBtn">
-                        
-                        <p>Sign up</p>
-                        <div class = "sendingCircle"></div>
-                    </button>
-                </div>
-                
-                <!-- Mode change Text -->
-                <div id = "toggle-text">
-                    <p>Already have an account?</p>
-                    
-                    <!-- Main button -->
-                    <button onClick = "toggleAction()">log in</button>
+                    <!-- "Google" Option-->
+                    <div id = "google-btn"></div>
                 </div>
             </section>
         </main>

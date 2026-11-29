@@ -2,7 +2,7 @@
     height: 80%;
     aspect-ratio: 1/1;
     
-    border: 5px solid #2525a0;
+    border: 5px solid var(--body-background-ii);
     border-top-color: white;
     border-radius: 50%;
     
@@ -34,7 +34,7 @@ html, body{
 body {
     height: 100%;
     
-    background: #050912;
+    background: var(--body-background-i);
     color: #edf2ff;
 
     font-family:
@@ -62,7 +62,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: #0a1220;
+    background: var(--body-background-i);
 
     border: 1px solid #17263e;
     
@@ -82,7 +82,7 @@ body {
     border-radius: 12px;
 
     outline: none;
-    background: #060d18;
+    background: var(--body-background-ii);
     color: #edf2ff;
 
     font-size: 15px;
