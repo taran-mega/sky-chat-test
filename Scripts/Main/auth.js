@@ -9,11 +9,31 @@ function googleInit(){
     let clientId = "322837127084-9gmj36400khhk15004daf9mfegqmkdkq.apps.googleusercontent.com";
     
     // Callback Function for Sign-in in backend
-    function callback(response){
+    async function callback(resp){
         
         // Get Credentials
-        const id_token = response.credential;
-        alert(id_token);
+        const id_token = resp.credential;
+        
+        // Make Request for Sign in
+        const response = await fetch(
+            `${API_URL}/auth/google`,
+            {
+                header: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    id_token: id_token
+                })
+            }
+        );
+        
+        // Convert Response into JSON
+        const data = await response.json();
+        
+        // Check Success
+        if (data.success){
+            window.location.href = "panel.html";
+        }
     }
     
     // Configure Google Client
