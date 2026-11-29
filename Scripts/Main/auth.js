@@ -26,8 +26,10 @@ function googleInit(){
     google.accounts.id.renderButton(
         document.getElementById("google-btn"),
         {
-            text: "Continue_with_Google",
-            theme: "outline"
+            text: "continue_with",
+            theme: "outline_dark",
+            shape: "rectangular",
+            size: "large"
         }
     )
 }

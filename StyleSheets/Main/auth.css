@@ -60,6 +60,13 @@ body {
     height: 100%;
 }
 
+#box #login-form #google-btn{
+    display: flex;
+    justify-content: center;
+    
+    width: 100%;
+}
+
 @media (max-width: 450px) {
 
     #container {
