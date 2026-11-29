@@ -9,7 +9,7 @@ async function checkAuth(){
     try{
         // Make Request
         const response = await fetch(
-            `${API_URL}/is-auth`,
+            `${API_URL}/auth/check`,
             {
                 method: "GET",
                 credentials: "include"

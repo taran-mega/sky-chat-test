@@ -5,11 +5,15 @@ const container = document.getElementById("container");
 // Function for Initialising google configuration
 function googleInit(){
     
+    alert("google init func called");
+    
     // Variables
     let clientId = "322837127084-9gmj36400khhk15004daf9mfegqmkdkq.apps.googleusercontent.com";
     
     // Callback Function for Sign-in in backend
     async function callback(resp){
+        
+        alert("callback function called");
         
         // Get Credentials
         const id_token = resp.credential;
@@ -18,7 +22,9 @@ function googleInit(){
         const response = await fetch(
             `${API_URL}/auth/google`,
             {
-                header: {
+                method: "POST",
+                credentials: "include",
+                headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
@@ -26,6 +32,8 @@ function googleInit(){
                 })
             }
         );
+        
+        alert("Request Made");
         
         // Convert Response into JSON
         const data = await response.json();
