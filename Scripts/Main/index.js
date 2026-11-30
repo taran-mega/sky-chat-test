@@ -18,15 +18,17 @@ async function checkAuth(){
 
         // Convert Response into JSON
         const data = await response.json();
-
+        
+        alert(JSON.stringify(data, null, 2));
+        
         // Check Success
         if (data.success){
 
-            window.location.href = "panel.html";
+           // window.location.href = "panel.html";
             sessionStorage.setItem("isAuthentic", "true");
         }
         else{
-            window.location.href = "auth.html";
+           // window.location.href = "auth.html";
         }
     }
 
