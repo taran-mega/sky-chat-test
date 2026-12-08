@@ -11,11 +11,14 @@
         <!-- Title -->
         <title>Contacts</title>
         
-        <!-- Css -->
+        <!-- CSS -->
+        <link rel = "stylesheet" href = "StyleSheets/Functions/config.css">
         <link rel = "stylesheet" href = "StyleSheets/Main/contacts.css">
         
-        <!-- Scripts -->
+        <!-- Script -->
         <script src = "Scripts/config.js" defer></script>
+        <script src = "Scripts/Functions/main.js" defer></script>
+        <script src = "Scripts/Functions/contacts.js" defer></script>
         <script src = "Scripts/Main/contacts.js" defer></script>
     </head>
     
@@ -24,30 +27,38 @@
         
         <!-- Container -->
         <main id = "container">
-
+            
             <!-- Box -->
-            <section id = "box">
- 
-                <!-- Panel -->
-                <div id = "panel">
+            <div id = "box">
+                
+                <!-- Search -->
+                <div id = "search-container">
                     
-                    <!-- Animated Background -->
-                    <div class = "animated-background"></div>
-                    
-                    <!-- 1. Request -->
-                    <button id = "requests">
-                        Request
-                    </button>
-                    
-                    <!-- 2. Contacts -->
-                    <button id = "contacts">
-                        Current Contacts
-                    </button>
+                    <!-- Search Bar -->
+                    <input
+                        id = "search-bar"
+                        type = "search"
+                        placeholder = "Search contacts..."
+                        autocomplete = "off"
+                    >
                 </div>
                 
-                <!-- Iframe -->
-                <iframe id = "page"></iframe>
-            </section>
+                <!-- Main Content -->
+                <div id = "main-content">
+                    
+                    <!-- Contacts -->
+                    <section id = "contacts-list"></section>
+
+                    <!-- Empty State -->
+                    <div id = "empty-state">
+                        <div id = "empty-icon">
+                            👥
+                        </div>
+                        <h2>No contacts</h2>
+                        <p>Your contacts will appear here.</p>
+                    </div>
+                </div>
+            </div>
         </main>
     </body>
 </html>

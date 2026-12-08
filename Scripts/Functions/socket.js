@@ -61,11 +61,27 @@ function socketMessageDelivery(){
     });
 }
 
+// Function for Making Socket Event Listener for New Connection Request Delivery
+function socketConnectionRequestDelivery(){
+    
+    // Socket Event Listener for New Connection Request Delivery
+    window.skySocket.on("new_connection_request_delivery", (message) => {
+        
+        // Notify Other frontend Scripts
+        window.dispatchEvent(
+            new CustomEvent("new_connection_request_arrived", {
+                detail: message
+            })
+        );
+    });
+}
+
 // Function for Calling all Initial Functions
 function init(){
 
     createSocket();
     socketMessageDelivery();
+    socketConnectionRequestDelivery()
 }
 
 // Call Initial Function

@@ -1,25 +1,39 @@
-*{
+
+/* Global Reset */
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    color: white;
 }
 
-html, body{
+html, body {
     width: 100%;
     height: 100%;
 }
 
-:root{
-    --body-background-i: #030712;
-    --body-background-ii: #0b101b;
-    --body-background-iii: #0f1724;
+/* Theme Variables */
+:root {
+    /* Backgrounds */
+    --body-background-i: #0b0d11;
+    --body-background-ii: #12151b;
+    --body-background-iii: #1b2028;
+
+    /* Text */
+    --text-color-primary: #e8eaed;
+    --text-color-secondary: #9299a3;
+
+    /* Borders */
+    --border-color: #272c34;
+    --border-color-light: #20252d;
     
-    --text-color-primary: #f1f5f9;
-    --text-color-secondary: #94a3b8;
-    
-    --border-color: #1f1f1f;
-    --border-color-light: #141e2f;
-    
-    --blue-accent: #0057ff;
+    /* Search Bar */
+    --search-bar-background: #12151b;
+    --search-bar-text-color: #edf2ff;
+    --search-bar-placeholder-color: #64738d;
+    --search-bar-focus-border-color: #4567d8;
+}
+
+/* Default Text */
+body {
+    color: var(--text-color-primary);
 }

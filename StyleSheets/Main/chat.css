@@ -1,22 +1,13 @@
-.loadingCircle{
-    height: 80%;
-    aspect-ratio: 1/1;
-    
-    border: 5px solid #2525a0;
-    border-top-color: white;
-    border-radius: 50%;
-    
-    animation: spin 1s linear infinite;
-}
+:root{
+    /* Accent */
+    --blue-accent: #0866ff;
 
-@keyframes spin{
-    
-    from{
-        transform: rotate(0deg);
-    }
-    to{
-        transform: rotate(360deg);
-    }
+    /* Messages */
+    --message-received: #191e26;
+    --message-sent: #242a33;
+
+    /* Status */
+    --status-online: #7fc99a;
 }
 
 * {
@@ -32,33 +23,25 @@ body {
 
 body {
     background: var(--body-background-i);
-    color: white;
+    color: var(--text-color-primary);
+
     font-family: Arial, sans-serif;
+
     user-select: none;
-}
-
-#loadingScreen{
-    width: 100%;
-    height: 100%;
-    
-    display: none;
-    justify-content: center;
-    align-items: center;
-}
-
-#loadingScreen .loadingCircle{
-    width: 100px;
-    height: 100px;
 }
 
 #chat {
     height: 100%;
+    height: 100vh;
+
     display: flex;
     flex-direction: column;
+
+    background: var(--body-background-i);
 }
 
 #chat #chat-header {
-    height: 60px;
+    min-height: 68px;
     flex-shrink: 0;
 
     display: flex;
@@ -67,27 +50,32 @@ body {
     padding: 8px 12px;
 
     background: var(--body-background-ii);
-    border-bottom: 1px solid #222;
+
+    border-bottom: 1px solid var(--border-color);
 }
 
 #chat #chat-header #back {
     font-size: 35px;
-    
+
     margin-right: 10px;
     padding: 0 15px;
-    
+
+    color: var(--text-color-primary);
+
     cursor: pointer;
 }
 
 #chat #chat-header #user-info {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 #chat #chat-header #user-info #avatar {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
 
     border-radius: 50%;
 
@@ -95,35 +83,45 @@ body {
     align-items: center;
     justify-content: center;
 
-    background: #2525a0;
+    background: #303640;
+    color: #f1f3f5;
+
     font-weight: bold;
 }
 
 #chat #chat-header #user-info #username {
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 600;
+
+    color: var(--text-color-primary);
 }
 
 #chat #chat-header #user-info #status {
-    margin-top: 3px;
+    margin-top: 4px;
+
     font-size: 12px;
-    color: #8ee08e;
+    color: var(--status-online);
 }
 
 #chat #messages {
     flex: 1;
+    min-height: 0;
 
     overflow-y: auto;
+    overscroll-behavior: contain;
 
-    padding: 15px;
+    padding: 16px;
 
     display: flex;
     flex-direction: column;
-    gap: 8px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #343a43 transparent;
 }
 
 #chat #messages .message {
     display: flex;
+    width: 100%;
 }
 
 #chat #messages .received {
@@ -134,87 +132,104 @@ body {
     justify-content: flex-end;
 }
 
-#chat #messages .error{
-    justify-content: center;
-}
-
 #chat #messages .bubble {
-    max-width: 75%;
+    max-width: 70%;
 
-    padding: 9px 13px;
+    padding: 10px 14px;
+    margin-top: 10px;
 
-    border-radius: 15px;
+    border-radius: 16px;
 
     font-size: 15px;
-    line-height: 1.4;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
 }
 
 #chat #messages .received .bubble {
-    background: #2f2f2f;
-    border-bottom-left-radius: 4px;
+    background: var(--message-received);
+
+    border: 1px solid #252b34;
+    border-bottom-left-radius: 5px;
+
+    color: var(--text-color-primary);
 }
 
-#chat #messages .sent .bubble {
-    background: #4740ff;
-    border-bottom-right-radius: 4px;
+#chat #messages .sent .bubble{
+    background: var(--message-sent);
+
+    border: 1px solid #343b45;
+    border-bottom-right-radius: 5px;
+
+    color: var(--text-color-primary);
 }
 
-#chat #messages .error .bubble{
+#chat #messages .sent .error{
     background: transparent;
-    color: red;
-    
-    font-family: arial;
-    font-weight: 900;
-    font-size: 12px;
+    color: #910012;
 }
 
 #chat #input-area {
-    min-height: 60px;
+    min-height: 70px;
     flex-shrink: 0;
 
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 
-    padding: 15px 10px 5px 10px;
+    padding: 10px 12px;
+
     margin: 10px;
 
     background: var(--body-background-ii);
-    
-    border: 2px solid #191e32;
-    border-radius: 15px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    transition: border-color 0.2s ease;
+}
+
+#chat #input-area:focus-within {
+    border-color: #454c57;
 }
 
 #chat #input-area #bar {
     flex: 1;
+
     resize: none;
 
     min-width: 0;
     max-height: 150px;
 
-    padding: 11px 14px;
+    padding: 12px 10px;
 
     border: none;
-    border-radius: 20px;
+    border-radius: 12px;
 
     outline: none;
+
     overflow-x: hidden;
     overflow-y: auto;
 
     background: transparent;
-    color: white;
+
+    color: var(--text-color-primary);
 
     font-size: 15px;
-    font-family: "JetBrain Mono";
+    font-family: Arial, sans-serif;
+
+    scrollbar-width: thin;
 }
 
-#chat #input-area #message-input::placeholder {
-    color: #888;
+#chat #input-area #bar::placeholder {
+    color: #777f8a;
 }
 
 #chat #input-area #send-btn {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
 
     border: none;
     border-radius: 50%;
@@ -225,34 +240,27 @@ body {
     font-size: 19px;
 
     cursor: pointer;
-    
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    transition: transform 0.15s ease,
+                background 0.15s ease;
 }
 
 #chat #input-area #send-btn:active {
-    transform: scale(0.92);
+    transform: scale(0.91);
+    background: #0055df;
 }
 
-#chat #input-area #send-btn #text{
-    width: 100%;
-    height: 100%;
-    
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#chat #input-area #send-btn #text svg{
+#chat #input-area #send-btn svg {
     width: 90%;
     height: 90%;
+
     fill: currentColor;
+
     stroke: var(--blue-accent);
     stroke-width: 0.5;
     stroke-linejoin: round;
-}
-
-#chat #input-area #send-btn #sendingCircle{
-    display: none;
 }

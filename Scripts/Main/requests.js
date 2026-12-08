@@ -194,10 +194,6 @@ async function sendToBackend(){
         // Convert Response into JSON
         const data = await response.json();
 
-        // Close Loading Screen
-        loadingScreen.style.display = "none";
-        contentScreen.style.display = "flex";
-        
         // Check Success
         if (!data.success) return;
 

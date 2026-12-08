@@ -11,7 +11,7 @@ html, body{
 }
 
 body{
-    background: #0a1220;
+    background: var(--body-background-i);
     user-select: none;
 }
 
@@ -58,17 +58,11 @@ body{
     overflow: hidden;
 }
 
-#container #viewport #loading-screen .loading-circle{
-    height: 10%;
-    border: 5px solid #bfd5ff;
-    border-top-color: #6a78ff;
-}
-
 #container #viewport #slider{
     width: 200%;
     height: 100%;
     
-    display: none; /* flex */
+    display: flex;
     
     transform: translateX(0);
     transition: transform 0.35s ease;

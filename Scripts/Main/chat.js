@@ -4,8 +4,6 @@ const usernameBox = document.getElementById("username");
 const avatarBox = document.getElementById("avatar");
 const bar = document.getElementById("bar");
 const backBtn = document.getElementById("back");
-const sendingCircle = document.getElementById("sendingCircle");
-const sendingText = document.querySelector("#send-btn #text");
 
 // Get Data from URL
 const params = new URLSearchParams(window.location.search);
@@ -22,9 +20,31 @@ function editHTML(){
     avatarBox.textContent = username.charAt(0).toUpperCase();
 }
 
+// Function for Adding Error
+function addError(failedMsg){
+    
+    // Create Div
+    const div = document.createElement("div");
+    div.className = "error";
+    
+    // Create Message Div
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "message sent";
+    
+    // Edit Content 
+    div.textContent = "Failed";
+    
+    // Append Childs
+    msgDiv.appendChild(div);
+    failedMsg.after(msgDiv);
+    
+    // Scroll Screen
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
 // Function for Adding Message
 function addMessage(msg, type){  
-
+    
     // Create Bubble
     const bubble = document.createElement("div");
     bubble.className = "bubble";
@@ -42,29 +62,13 @@ function addMessage(msg, type){
     
     // Scroll to Bottom
     messagesBox.scrollTop = messagesBox.scrollHeight;
-}
-
-// Function for Updating RAM on new message arrived
-function updateRAM(data){
     
-    const messages = JSON.parse(sessionStorage.getItem("messages") || "[]]");
-    message = {
-        id: data.id,
-        message: data.message,
-        sender_id: data.sender_id,
-        receiver_id: data.receiver_id,
-        created_at: data.created_at
-    }
-    messages.push(message);
-    sessionStorage.setItem("messages", JSON.stringify(messages));
+    // Return DIV
+    return messageDiv;
 }
 
 // Function to send message to backend
 async function sendToBackend(receiver_id, msg){
-
-    // Start Animation
-    sendingText.style.display = "none";
-    sendingCircle.style.display = "block";
 
     // Try to fetch
     try{
@@ -94,14 +98,6 @@ async function sendToBackend(receiver_id, msg){
 
     // Catch Error
     catch(error){}
-
-    // Final Clause
-    finally{
-
-        // End sending Animation
-        sendingCircle.style.display = "none";
-        sendingText.style.display = "flex";
-    }
 }
 
 // Function for Sending Message from User
@@ -118,7 +114,7 @@ async function sendMessage(){
     if (!msg) return;
     
     // Add Message on Screen
-    addMessage(msg, "sent");
+    const msgDiv = addMessage(msg, "sent");
     
     try{
         
@@ -132,12 +128,12 @@ async function sendMessage(){
             updateRAM(response.content);
         }
         else{
-            addMessage("An unexpected error happen on backend", 'error');
+            addError(msgDiv);
         }
     }
     
     catch(error){
-        addMessage("An unexpected error happen on backend", 'error');
+        addError(msgDiv);
     }
 }
 
@@ -158,9 +154,6 @@ async function serverWakeUp(){
     // Check Server Result
     if (data.success){
 
-        // Load Main Content
-        document.getElementById("loadingScreen").style.display = "none";
-        document.getElementById("chat").style.display = "flex";
     }
 }
 
@@ -192,8 +185,6 @@ function listenSocketJS(){
     window.addEventListener("new_message_arrived", (event) =>{
         
         //
-        const data = event.detail;
-        updateRAM(data);
         addMessage(data.message, "received");
     });
 }
@@ -207,22 +198,10 @@ function activeBtns(){
     }
 }
 
-// Make Controls for Keyboard
-window.addEventListener("keydown", (event) => {
-
-    // "Enter"
-    if (event.key === "Enter"){
-        sendMessage();
-    }
-});
-
 // Function for Call All Initial Function(s)
 async function init(){
 
-    // Before Server Wake-up
     activeBtns();
-
-    // After Server Wake-up
     editHTML();
     loadMessages();
     
@@ -235,3 +214,9 @@ async function init(){
 
 // Call Initial Function
 init();
+
+// Test
+addMessage("hello", "sent");
+addMessage("how are you?", "sent");
+addMessage("hi", "received");
+addMessage("I'm good", "received");

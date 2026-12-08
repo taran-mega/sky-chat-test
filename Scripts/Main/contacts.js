@@ -1,23 +1,93 @@
 // Get Data from HTML
-const page = document.getElementById("page");
-const panelSlider = document.querySelector("#panel .animated-background");
+const contactsList = document.getElementById("contacts-list");
+const emptyState = document.getElementById("empty-state");
 
-// Function for Handling Page
-function handlePage(){
+// Function to connect current contact with chat.html
+function chooseContact(){
 
-    // Get Data from HTML
-    const requestsBtn = document.querySelector("#panel #requests");
-    const contactsBtn = document.querySelector("#panel #contacts");
+    // Add Event Listener in Contacts List
+    contactsList.addEventListener("click", (event) => {
 
-    // Change Src Initially
-    page.src = "current-contacts.html";
+        // Choose Contacts
+        const contact = event.target.closest(".contact");
 
-    // Add Event Listener to Btns for Changing Source of Oage
-    requestsBtn.addEventListener("click", () => {
-        page.src = "requests.html";
+        // Check Contact Existance
+        if (!contact) return;
+
+        // Make Variables
+        const id = contact.dataset.id;
+        const username = contact.dataset.username;
+
+        // Open Chat.html
+        window.top.location.href = "chat.html?id=" +
+                               encodeURIComponent(id) +
+                               "&username=" +
+                               encodeURIComponent(username);
     });
-    contactsBtn.addEventListener("click", () => {
-        page.src = "current-contacts.html";
+}
+
+// Function for adding Contact on Screen by frontend
+function addContact(id, username){
+
+    // Create Div
+    const div = document.createElement("div");
+    div.className = "contact";
+
+    // Add Content
+    div.textContent = username;
+    div.dataset.id = id;
+    div.dataset.username = username;
+
+    // Add To Screen
+    contactsList.appendChild(div);
+
+    // Hide Empty State
+    emptyState.style.display = "none";
+    contactsList.style.display = "flex";
+}
+
+// Function to Load Message from Backend
+async function loadMessages(){
+
+    // Try To Fetch
+    try{
+
+        // Fetch URL
+        const response = await fetch(
+            `${API_URL}/message/load-all`,
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        // Convert Data into JSON
+        const data = await response.json();
+
+        // Check Success
+        if (!data.success) return;
+        
+        // Store Messages in Session Storage
+        sessionStorage.setItem("messages", JSON.stringify(data.content));
+    }
+
+    // Catch Error(s)
+    catch(error){}
+}
+
+
+// Function to add Event Listeners
+function addEventListeners(){
+    
+    // Event Listener for Adding Contacts
+    window.addEventListener("add_contacts", (event) => {
+        
+        // Loop Over data
+        for (item of event.detail){
+            
+            // Add Contacts
+            addContact(item.id, item.username);
+        }
     });
 }
 
@@ -31,28 +101,37 @@ function sendToParent(){
     }, "*");
 }
 
-// Function for Calling all Initial function
-async function init(){
+// Function for Calling Server Related Functions
+function serverFun(){
+    loadMessages();
+}
 
-    // Functions
-    handlePage();
+// Function to Call Initial Function
+function init(){
+    
     sendToParent();
+    addEventListeners();
+    
+    // Server Related Functions
+    serverFun();
+    
+    chooseContact();
 }
 
 // Call Initial Function
+//init();
+
+addContact(1, "hel");
+addContact(2, "sg");
+addContact(3, "wkh");
+addContact(4, "skfkd");
+addContact(5, "ekek");
+addContact(6, "emrm");
+addContact(7, "enem");
+addContact(8, "ekeke");
+addContact(9, "ekdkk");
+addContact(10, "ekek");
+addContact(11, "wkeke");
+addContact(12, "ekekke");
+
 init();
-
-// Add a Event Listener to Move Animation
-window.addEventListener("message", (event) => {
-
-    // Check Data Type
-    if (!event.data.type === "tab") return;
-
-    // Check Current Tab & Move Animation Tab
-    if (event.data.tab === "requests"){
-        panelSlider.style.left = "0%";
-    }
-    else if (event.data.tab === "contacts"){
-        panelSlider.style.left = "50%";
-    }
-});

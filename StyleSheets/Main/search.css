@@ -11,7 +11,7 @@ body{
 
     font-family: Arial, sans-serif;
 
-    background: #0a1220;
+    background: var(--body-background-i);
     
     display: flex;
     flex-direction: column;
@@ -43,16 +43,16 @@ body{
 
     outline: none;
     
-    background: #060d18;
-    color: #edf2ff;
+    background: var(--search-bar-background);
+    color: var(--search-bar-text-color);
 }
 
 #search-area #search-bar:focus {
-    border-color: #4567d8;
+    border-color: var(--search-bar-focus-border-color);
 }
 
 #search-area #search-bar::placeholder{
-    color: #64738d;
+    color: var(--search-bar-placeholder-color);
 }
 
 #search-area #search-btn {

@@ -16,6 +16,7 @@
         <link rel = "stylesheet" href = "StyleSheets/Main/panel.css">
         
         <!-- Script -->
+        <script src = "Scripts/Functions/main.js" defer></script>
         <script src = "Scripts/Main/panel.js" defer></script>
     </head>
     
@@ -35,16 +36,22 @@
             
             <!-- 1. Search Button -->
             <button onclick = "openSearch()" id = "search-btn">
-                🔎 Search
+                Search
             </button>
             
-            <!-- 2. Contacts Button -->
+            <!-- 2. Request Button -->
+            <button onclick = "openRequests()" id = "requests-btn">
+                Requests
+            </button>
+            
+            <!-- 3. Contacts Button -->
             <button onclick = "openContacts()" id = "contacts-btn">
-                👥 Contacts
+                Contacts
             </button>
             
+            <!-- 4. Setting Button -->
             <button id = "settings-btn">
-                ⚙️ Settings
+                Settings
             </button>
         </div>
     </body>
